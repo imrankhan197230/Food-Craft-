@@ -1,0 +1,75 @@
+# =========================================================
+# Food Craft - Git ignore rules
+# =========================================================
+
+# --- Local configuration and credentials (never commit) ---
+# Copy inc/db.example.php     -> inc/db.php
+# Copy inc/config.example.php -> inc/config.php
+inc/db.php
+inc/config.php
+.env
+.env.*
+!.env.example
+
+# --- Runtime user uploads ---
+# Everything users upload at runtime is ignored. Only the folder placeholder
+# and the demo images referenced by sql-files/seed.sql are kept.
+uploads/*
+!uploads/.gitkeep
+!uploads/dish2.jpg
+!uploads/dish3.jpg
+!uploads/dish4.jpg
+!uploads/dish9.jpg
+!uploads/dish11.jpg
+!uploads/dish12.jpg
+
+# --- Database dumps and private backups ---
+# sql-files/schema.sql and sql-files/seed.sql are safe and MUST stay tracked,
+# so there is intentionally no blanket *.sql rule here.
+# The original export (contains personal data) must never come back in:
+sql-files/food_finder.sql
+*.dump.sql
+*-dump.sql
+*_dump.sql
+*.sql.gz
+*.sql.zip
+*.bak
+*.backup
+*-private-backup/
+backup/
+backups/
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Archives ---
+*.rar
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# --- Operating system files ---
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Microsoft Office lock / temporary files ---
+~$*
+
+# --- Editors and IDEs ---
+.vscode/
+.idea/
+nbproject/
+.project
+.settings/
+*.sublime-workspace
+*.swp
+*.swo
+*~
+*.tmp
